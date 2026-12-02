@@ -85,3 +85,15 @@ Always load the corresponding `best_config.json` together with `hmm_models.jobli
 ## Source walkthrough (Vietnamese)
 
 See [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) for step-by-step learning notes explaining where every signal-processing equation maps into the implementation.
+
+## Verified example run (2 December 2026)
+
+On the provided 140 Train / 70 Test WAV files:
+
+- **BT1**: FFT 512 = **57/70 (81.43%)**; FFT 1024 = 56/70, FFT 2048 = 56/70.
+- **BT2**: MFCC K=5 = **63/70 (90.00%)**; compare all K via `results/bt2/kmeans_accuracy.csv`.
+- **BT3 full 27-configuration sweep, four speaker-disjoint folds, only FOUR EM updates**: selected 13 MFCC, 5 states, 1 Gaussian; average CV **90.00%**, final test **63/70 (90.00%)** after retraining. This is an engineering pilot of the full grid, *not* a converged 15-iteration tuning run. Run the default `--em-iterations 15` and report its separate metrics before a final academic submission if time allows.
+
+The earlier `--quick-bt3` one-configuration smoke test scored 65/70, but its 92.86% number is **not** the final selected-model result; `results/bt3` contains the full 27-grid result instead.
+
+See `results/SUMMARY_VI.md` and `results/environment.json` for detailed metrics and the SHA-256 of the original dataset archive.
