@@ -81,3 +81,7 @@ python predict_bt3.py --wav "Dataset_vowels/NguyenAmKiemThu-16k/<speaker_id>/a.w
 ```
 
 Always load the corresponding `best_config.json` together with `hmm_models.joblib` because MFCC dimension depends on the chosen model. Only load `.joblib` files from a trusted source.
+
+## Source walkthrough (Vietnamese)
+
+See [docs/CODE_WALKTHROUGH.md](docs/CODE_WALKTHROUGH.md) for step-by-step learning notes explaining where every signal-processing equation maps into the implementation.
