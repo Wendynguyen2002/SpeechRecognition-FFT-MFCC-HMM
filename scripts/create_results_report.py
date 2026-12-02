@@ -15,9 +15,10 @@ def confusion_notes(path):
     vocab=('a','e','i','o','u')
     correct={r['true_label']:int(r[r['true_label']]) for r in data}
     errors={r['true_label']:sum(int(r[v]) for v in vocab)-correct[r['true_label']] for r in data}
+    totals={r['true_label']:sum(int(r[v]) for v in vocab) for r in data}
     best=max(correct,key=correct.get)
     worst=max(errors,key=errors.get)
-    return f'Tốt nhất: /{best}/ ({correct[best]}/14); sai nhiều nhất: /{worst}/ ({errors[worst]} lỗi).'
+    return f'Tốt nhất: /{best}/ ({correct[best]}/{totals[best]}); sai nhiều nhất: /{worst}/ ({errors[worst]} lỗi).'
 
 
 def main():
