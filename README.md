@@ -73,3 +73,11 @@ Outputs under `results/`: CSV predictions and accuracy, confusion matrices, char
 ## Instructor checklist
 
 See [docs/TEACHER_REQUIREMENTS.md](docs/TEACHER_REQUIREMENTS.md) for source-to-code mapping, potential deviations and reporting guidelines.
+
+## Predict a new WAV with saved BT3 models
+
+```bash
+python predict_bt3.py --wav "Dataset_vowels/NguyenAmKiemThu-16k/<speaker_id>/a.wav" --model-dir results/bt3
+```
+
+Always load the corresponding `best_config.json` together with `hmm_models.joblib` because MFCC dimension depends on the chosen model. Only load `.joblib` files from a trusted source.
