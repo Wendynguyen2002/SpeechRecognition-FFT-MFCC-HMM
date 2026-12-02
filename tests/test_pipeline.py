@@ -27,7 +27,7 @@ def test_features():
 
 
 def test_templates():
-    data=[(np.tile(np.ones(13)*i,(10,1)),y) for i,y in enumerate('aeiou')]
+    data=[(np.ones((10,13))*i+np.arange(10)[:,None]*.01,y) for i,y in enumerate('aeiou')]
     templates=average_templates(data)
     label,_=predict_euclidean(np.ones((3,13))*2,templates)
     assert label=='i'

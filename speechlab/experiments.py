@@ -34,7 +34,16 @@ def report_predictions(output, records, predictions):
     cm=confusion_matrix(labels,predictions,labels=VOWELS)
     disp=ConfusionMatrixDisplay(cm,display_labels=[f'/{v}/' for v in VOWELS])
     disp.plot(cmap='Blues',values_format='d',colorbar=True)
-    plt.title(f'Confusion matrix | accuracy={accuracy:.2%}')
+    from matplotlib.patches import Rectangle
+    # Highlight best recognized vowel (most correct) and most misclassified vowel (most errors).
+    best_i=int(np.argmax(np.diag(cm)))
+    errors=cm.sum(axis=1)-np.diag(cm)
+    worst_i=int(np.argmax(errors))
+    ax=plt.gca()
+    ax.add_patch(Rectangle((best_i-.48,best_i-.48),.96,.96,fill=False,edgecolor='limegreen',linewidth=2.8))
+    ax.add_patch(Rectangle((-.48,worst_i-.48),4.96,.96,fill=False,edgecolor='darkorange',linewidth=2,linestyle='--'))
+    ax.set_title(f'Accuracy {accuracy:.2%} | Best: /{VOWELS[best_i]}/ ({cm[best_i,best_i]} correct)\n'
+                 f'Most errors: /{VOWELS[worst_i]}/ ({errors[worst_i]} errors)',fontsize=10)
     plt.tight_layout();plt.savefig(output/'confusion_matrix.png',dpi=170);plt.close()
     write_csv(output/'confusion_matrix.csv',[dict(true_label=VOWELS[i],**{VOWELS[j]:int(cm[i,j]) for j in range(5)}) for i in range(5)])
     return accuracy
